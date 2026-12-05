@@ -68,3 +68,6 @@ Testing/
 .cache/
 
 AdventOfCode_2026/inputs/*
+
+# build artifacts
+build/*

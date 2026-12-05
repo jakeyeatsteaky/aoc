@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "aoc-2026-mac",
+      "program": "${workspaceFolder}/AdventOfCode_2026/build/mac/universal/aoc2026",
+      "args": [],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "aoc-2026-linux",
+      "program": "${workspaceFolder}/AdventOfCode_2026/build/linux/x86-64/aoc2026",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "aoc_2026"
+    }
+  ]
+}

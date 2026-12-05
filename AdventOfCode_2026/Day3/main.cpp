@@ -221,6 +221,10 @@ int main() {
     
     RaiiTimer rt;
     Grid map = parseInput(linuxPath);
+    if (map.empty()) {
+        std::cout << "Goodbye" << std::endl;
+        return -1;
+    }
     auto count3 = analyzeMap(map);
     std::cout << "Count 3: " << count3 << std::endl;
     return 0;

@@ -131,7 +131,6 @@ T checkForRotatedSquares(T x, T y, T expansionFactor, const Grid& map) {
             nextY = nextY + skewFactor;
             if (!boundsCheck(nextX,nextY, map[0].size(), map.size())) {
                 continue;
-                // return count;
             }
             if (map[nextY][nextX] == '#') {
                 cont = true;
@@ -144,7 +143,6 @@ T checkForRotatedSquares(T x, T y, T expansionFactor, const Grid& map) {
             nextX = nextX - skewFactor;
             nextY = nextY + effectiveExpansion;
             if (!boundsCheck(nextX,nextY, map[0].size(), map.size())) {
-                // return count;
                 continue;
             }
             if (map[nextY][nextX] == '#') {
@@ -158,7 +156,6 @@ T checkForRotatedSquares(T x, T y, T expansionFactor, const Grid& map) {
             nextX = nextX - effectiveExpansion;
             nextY = nextY - skewFactor;
             if (!boundsCheck(nextX,nextY, map[0].size(), map.size())) {
-                // return count;
                 continue;
             }
             if (map[nextY][nextX] == '#') {
@@ -167,12 +164,6 @@ T checkForRotatedSquares(T x, T y, T expansionFactor, const Grid& map) {
                 cont = false;
             }
         }
-        // bool success = (
-        //     map[x][y] == '#' &&
-        //     map[x+effectiveExpansion][y+skewFactor] == '#' &&
-        //     map[x-skewFactor][y+effectiveExpansion] == '#' &&
-        //     map[x-effectiveExpansion][y-skewFactor] == '#'
-        // );
         if (cont) {
             count++;
         }
@@ -227,6 +218,7 @@ int main() {
     // std::cout << "Count2: " << count3 << std::endl;
 
     // Grid map = parseInput(macPath);
+    
     RaiiTimer rt;
     Grid map = parseInput(linuxPath);
     auto count3 = analyzeMap(map);

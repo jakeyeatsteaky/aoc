@@ -8,7 +8,7 @@ Input: a map of all the trees in the area
 output: The number of times 4 trees occur exactly at the 4 corners of a square grid
 
 Example map containing 2 squares
-
+```
 #...#..
 .......
 ..#...#
@@ -16,7 +16,7 @@ Example map containing 2 squares
 #...#..
 .......
 ..#...#
-
+```
 
 Example map containing 30 squares:
 ```
@@ -69,7 +69,7 @@ at every point:
 
 
 lets say the map is 10x12 characters.  
-
+```
   0  1  2  3  4  5  6  7  8  9
 0 .  .  .  .  .  .  .  .  .  .   
 1 .  .  .  .  .  .  .  .  .  .  
@@ -106,6 +106,8 @@ This contains 6 squares
 4 #  .  .  .  .  #  .
 5 .  .  #  .  .  .  .
 6 .  .  .  .  #  .  .
+```
+### Part 2 
 
 presumably, we can use the same brute force algorithm, but in addition to checkForExpandingSquares
 we have to checkForRotatedSquares
@@ -113,7 +115,7 @@ we have to checkForRotatedSquares
 What are the coordinates of a rotated square:
 (2,0) -- (4,1) -- (3,3) -- (1,2)
 
-### main algorithm
+### main algorithm -- skew factor and clockwise rotation
 lets say the map is 10x12 characters.  
 ```
   0  1  2  3  4  5  6  7  8  9
@@ -172,6 +174,7 @@ B .  .  .  .  .  .  .  .  .  .
 A .  .  .  .  .  .  .  .  .  .  
 B .  .  .  .  .  .  .  .  .  . 
 ```
+
 so at every given point where N > 1 we perform a walk + skewfactor
 
 walks always go in the order of right -- down -- left -- up 
@@ -190,7 +193,7 @@ Is the skewFactor relative to the size of the square?
 
 So for expansionFactor == 3
 the skew factor would be 
-
+```
 3 0 (omit)
 3 1
 2 2 
@@ -201,12 +204,14 @@ the skew factor would be
 2 1 
 1 2 
 0 2
+```
 
 So the algorithm looks like
 
 expansionFactor 1
 -1  +1
 -1  +1 until skewFactor == expansionFactor
+
 ```
   0  1  2  3  4  5  6  7  8  9
 0 .  .  .  #  .  .  #  .  .  .   walk --> x,y --> right3 down0 --> down3 left0 --> left3 up0 

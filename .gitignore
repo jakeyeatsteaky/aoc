@@ -68,3 +68,4 @@ Testing/
 .cache/
 
 AdventOfCode_2026/inputs/*
+AdventOfCode_2026/node_modules

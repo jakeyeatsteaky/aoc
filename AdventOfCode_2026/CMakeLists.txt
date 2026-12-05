@@ -19,7 +19,9 @@ message("Update options in CMake cache")
 
 option(DAY_1 OFF)
 option(DAY_2 OFF)
-option(DAY_3 ON)
+option(DAY_3 OFF)
+option(DAY_4 ON)
+#!!Option!!#
 
 set(SOURCES "${CMAKE_SOURCE_DIR}/utilities/util.cpp")
 
@@ -29,6 +31,9 @@ elseif(DAY_2)
     set (SOURCES ${SOURCES} "./Day2/main.cpp")
 elseif(DAY_3)
     set (SOURCES ${SOURCES} "./Day3/main.cpp")
+elseif(DAY_4)
+	set (SOURCES ${SOURCES} "./Day4/main.cpp")
+#!!!Source!!!#
 endif()
 
 message(STATUS ${SOURCES})
